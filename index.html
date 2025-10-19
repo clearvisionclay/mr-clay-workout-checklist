@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Clay’s Weekly Workout Checklist</title>
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <!-- CSS styles -->
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Register the service worker if supported
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Mr. Clay’s Weekly Workout Checklist</h1>
+    <nav id="nav-tabs">
+      <button data-tab="push" class="active">Day 1 – Push</button>
+      <button data-tab="pull">Day 2 – Pull</button>
+      <button data-tab="legs">Day 3 – Legs &amp; Core</button>
+      <button data-tab="off">Off Day</button>
+      <button data-tab="tracker">Weekly Tracker</button>
+    </nav>
+  </header>
+  <main>
+    <!-- Push Day Content -->
+    <section id="tab-push" class="tab-content active">
+      <h2>Push Day (Chest, Shoulders, Triceps)</h2>
+      <ul>
+        <li>
+          <label><input type="checkbox" data-day="push" data-exercise="chest_press" /> Chest Press Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="push" data-exercise="chest_press" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="push" data-exercise="chest_press" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="push" data-exercise="incline_press" /> Incline Chest Press / Pec Deck</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="push" data-exercise="incline_press" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="push" data-exercise="incline_press" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="push" data-exercise="shoulder_press" /> Shoulder Press Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="push" data-exercise="shoulder_press" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="push" data-exercise="shoulder_press" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="push" data-exercise="lateral_raise" /> Lateral Raise Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="push" data-exercise="lateral_raise" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="push" data-exercise="lateral_raise" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="push" data-exercise="tricep_press" /> Tricep Pressdown</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="push" data-exercise="tricep_press" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="push" data-exercise="tricep_press" data-set="2" />
+          </div>
+        </li>
+      </ul>
+    </section>
+    <!-- Pull Day Content -->
+    <section id="tab-pull" class="tab-content">
+      <h2>Pull Day (Back, Biceps, Rear Delts)</h2>
+      <ul>
+        <li>
+          <label><input type="checkbox" data-day="pull" data-exercise="lat_pulldown" /> Lat Pulldown Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="pull" data-exercise="lat_pulldown" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="pull" data-exercise="lat_pulldown" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="pull" data-exercise="seated_row" /> Seated Row Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="pull" data-exercise="seated_row" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="pull" data-exercise="seated_row" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="pull" data-exercise="reverse_pec" /> Reverse Pec Deck</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="pull" data-exercise="reverse_pec" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="pull" data-exercise="reverse_pec" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="pull" data-exercise="bicep_curl" /> Bicep Curl Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="pull" data-exercise="bicep_curl" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="pull" data-exercise="bicep_curl" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="pull" data-exercise="back_extension" /> Back Extension Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="pull" data-exercise="back_extension" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="pull" data-exercise="back_extension" data-set="2" />
+          </div>
+        </li>
+      </ul>
+    </section>
+    <!-- Legs and Core Day Content -->
+    <section id="tab-legs" class="tab-content">
+      <h2>Legs &amp; Core Day</h2>
+      <ul>
+        <li>
+          <label><input type="checkbox" data-day="legs" data-exercise="leg_press" /> Leg Press Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="legs" data-exercise="leg_press" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="legs" data-exercise="leg_press" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="legs" data-exercise="leg_curl" /> Leg Curl Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="legs" data-exercise="leg_curl" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="legs" data-exercise="leg_curl" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="legs" data-exercise="leg_extension" /> Leg Extension Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="legs" data-exercise="leg_extension" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="legs" data-exercise="leg_extension" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="legs" data-exercise="glute_bridge" /> Glute Bridge / Hip Abduction</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="legs" data-exercise="glute_bridge" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="legs" data-exercise="glute_bridge" data-set="2" />
+          </div>
+        </li>
+        <li>
+          <label><input type="checkbox" data-day="legs" data-exercise="cable_crunch" /> Cable Crunch / Ab Machine</label>
+          <div class="weights">
+            <input type="number" placeholder="S1 lbs" data-day="legs" data-exercise="cable_crunch" data-set="1" />
+            <input type="number" placeholder="S2 lbs" data-day="legs" data-exercise="cable_crunch" data-set="2" />
+          </div>
+        </li>
+      </ul>
+    </section>
+    <!-- Off Day Content -->
+    <section id="tab-off" class="tab-content">
+      <h2>Off Day / Active Recovery</h2>
+      <p>Choose one or more light activities (10–30 min):</p>
+      <ul class="simple-list">
+        <li><label><input type="checkbox" data-day="off" data-exercise="walk" /> Light incline walk or outdoor stroll</label></li>
+        <li><label><input type="checkbox" data-day="off" data-exercise="yoga" /> Yoga / mobility session</label></li>
+        <li><label><input type="checkbox" data-day="off" data-exercise="bodyweight_core" /> Bodyweight core circuit</label></li>
+        <li><label><input type="checkbox" data-day="off" data-exercise="stretching" /> Stretching &amp; foam rolling</label></li>
+        <li><label><input type="checkbox" data-day="off" data-exercise="recovery" /> Sauna / breathing / ice bath</label></li>
+      </ul>
+    </section>
+    <!-- Weekly Tracker Content -->
+    <section id="tab-tracker" class="tab-content">
+      <h2>Weekly Tracker</h2>
+      <p>Use this area to jot down your notes and progress for the week.</p>
+      <textarea id="weeklyNotes" placeholder="Notes, progress, and thoughts..." rows="6"></textarea>
+    </section>
+  </main>
+  <footer>
+    <button id="resetWeek">Reset Week</button>
+    <button id="shareProgress">Share Progress</button>
+  </footer>
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
